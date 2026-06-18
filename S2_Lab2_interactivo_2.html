@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!-- saved from url=(0078)https://cmfiles.blob.core.windows.net/material/ia_cas/S2_Lab2_interactivo.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio 2 · Asistentes de código agentic (I) · CAS Training</title>
+<style>
+  :root{
+    --ink:#0B1F45; --ink2:#12306E; --blue:#1B5FD6; --azure:#2C8DF0; --cyan:#5BC8FF;
+    --amber:#F5A623; --light:#F2F6FC; --paper:#FFFFFF; --grey:#5A6B85; --subtle:#9FB0CC;
+    --line:#E2E9F3; --card:#DCE6F5;
+    --code-bg:#0B1F45; --code-fg:#E9F1FF; --ok:#1f9d57; --warn:#b8860b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--light); color:var(--ink);
+    font-family:"Calibri","Segoe UI",system-ui,Arial,sans-serif; font-size:17px; line-height:1.6;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 22px 90px}
+  h1,h2,h3,h4{font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif; line-height:1.2; color:var(--ink)}
+  header{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 55%,var(--blue) 130%);
+    color:#fff; padding:34px 0 30px; position:relative; overflow:hidden;}
+  header .wrap{padding-bottom:0}
+  .brand{display:flex; align-items:center; gap:12px; font-family:"Trebuchet MS",sans-serif;
+    font-weight:bold; letter-spacing:.5px; font-size:18px; color:#fff; opacity:.95}
+  .brand .sq{display:grid; grid-template-columns:1fr 1fr; gap:3px}
+  .brand .sq i{width:9px; height:9px; border-radius:3px; background:var(--cyan); display:block}
+  .brand .sq i:nth-child(2){background:var(--azure)}
+  .brand .sq i:nth-child(3){background:var(--amber)}
+  .brand .sq i:nth-child(4){background:#fff}
+  .kick{margin-top:18px; color:var(--cyan); font-weight:bold; letter-spacing:2px; font-size:13px; text-transform:uppercase}
+  header h1{font-size:34px; margin:6px 0 4px; color:#fff}
+  header p.sub{margin:0; color:#cfe0ff; font-size:18px; max-width:680px}
+  .tag{display:inline-block; margin-top:16px; background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25); border-radius:30px; padding:5px 14px; font-size:13px; color:#eaf2ff}
+  .meta{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:26px 0}
+  @media(max-width:640px){.meta{grid-template-columns:1fr}}
+  .meta .box{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+  .meta .box h4{margin:0 0 6px; font-size:14px; text-transform:uppercase; letter-spacing:1px; color:var(--blue)}
+  .meta .box ul{margin:0; padding-left:18px} .meta .box li{margin:3px 0}
+  .objective{background:var(--paper); border-left:5px solid var(--amber); border-radius:8px;
+    padding:18px 20px; margin:22px 0; box-shadow:0 1px 0 var(--line)}
+  .objective h3{margin:0 0 6px; color:var(--ink2)}
+  section.part{background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:6px 26px 26px; margin:30px 0; box-shadow:0 6px 22px rgba(11,31,69,.05)}
+  .parthead{display:flex; align-items:center; gap:14px; margin:24px 0 6px}
+  .partbadge{flex:none; width:46px; height:46px; border-radius:12px;
+    background:linear-gradient(135deg,var(--blue),var(--azure)); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:"Trebuchet MS"; font-weight:bold; font-size:22px}
+  .parthead h2{margin:0; font-size:24px}
+  .parthead .goal{margin:2px 0 0; color:var(--grey); font-size:15px}
+  ol.steps{counter-reset:s; list-style:none; padding:0; margin:18px 0 0}
+  ol.steps>li{position:relative; padding:2px 0 18px 40px; margin:0}
+  ol.steps>li:before{counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:0; width:26px; height:26px; border-radius:50%;
+    background:var(--card); color:var(--ink2); font-weight:bold; font-size:14px;
+    display:flex; align-items:center; justify-content:center; font-family:"Trebuchet MS"}
+  .code{position:relative; margin:12px 0 4px; border-radius:10px; overflow:hidden; border:1px solid #16305f}
+  .code .bar{background:#0a1a39; color:#9fc2ff; font-size:12.5px; letter-spacing:.4px;
+    padding:7px 12px; display:flex; justify-content:space-between; align-items:center;
+    font-family:"Trebuchet MS",sans-serif; text-transform:uppercase}
+  .code pre{margin:0; background:var(--code-bg); color:var(--code-fg);
+    padding:15px 16px; overflow:auto; font-family:"Consolas","SF Mono",Menlo,monospace;
+    font-size:14.5px; line-height:1.55; white-space:pre-wrap; word-break:break-word}
+  .copybtn{background:var(--azure); color:#04183a; border:none; border-radius:6px;
+    padding:4px 12px; font-weight:bold; font-size:12px; cursor:pointer; font-family:"Trebuchet MS"}
+  .copybtn:hover{background:var(--cyan)} .copybtn.done{background:var(--ok); color:#fff}
+  .why{background:#eef5ff; border:1px solid #cfe0ff; border-left:5px solid var(--azure);
+    border-radius:8px; padding:13px 16px; margin:14px 0; font-size:15.5px}
+  .why b{color:var(--ink2)} .why .lbl{font-family:"Trebuchet MS"; font-weight:bold; color:var(--blue); display:block; margin-bottom:3px; font-size:13px; letter-spacing:.5px; text-transform:uppercase}
+  .check{background:#effaf2; border:1px solid #bfe6cc; border-left:5px solid var(--ok);
+    border-radius:8px; padding:13px 16px; margin:16px 0; font-size:15.5px}
+  .check .lbl{font-family:"Trebuchet MS"; font-weight:bold; color:var(--ok); display:block; margin-bottom:3px; font-size:13px; letter-spacing:.5px; text-transform:uppercase}
+  .tip{background:#fff7e8; border:1px solid #f3dca6; border-left:5px solid var(--amber);
+    border-radius:8px; padding:13px 16px; margin:16px 0; font-size:15.5px}
+  .tip .lbl{font-family:"Trebuchet MS"; font-weight:bold; color:var(--warn); display:block; margin-bottom:3px; font-size:13px; letter-spacing:.5px; text-transform:uppercase}
+  .optional{border:1.5px dashed var(--subtle); border-radius:14px; padding:6px 26px 24px; margin:30px 0; background:#fbfdff}
+  .optional .partbadge{background:linear-gradient(135deg,var(--grey),var(--subtle))}
+  .recap{background:var(--ink); color:#eaf2ff; border-radius:14px; padding:26px 28px; margin:34px 0 0}
+  .recap h2{color:#fff; margin:0 0 12px}
+  .recap ul{margin:0; padding-left:20px} .recap li{margin:7px 0; color:#dfeaff}
+  .recap b{color:var(--cyan)}
+  footer{margin-top:40px; text-align:center; color:var(--grey); font-size:13px}
+  a{color:var(--blue)}
+  kbd{background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 7px; font-family:"Trebuchet MS"; font-size:13px}
+  .ph{color:var(--amber); font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="sq"><i></i><i></i><i></i><i></i></span> CAS TRAINING</div>
+    <div class="kick">IA aplicada al desarrollo de software · Sesión 2</div>
+    <h1>Laboratorio 2</h1>
+    <p class="sub">Tu primer agente de código: describe una app y deja que el agente la construya — todo en el navegador.</p>
+    <span class="tag">Entorno: Google AI Studio · modo Build · sin instalar nada · gratis, sin tarjeta</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="objective">
+    <h3>¿Qué van a hacer?</h3>
+    <p style="margin:0">Van a poner a trabajar un <b>agente de código</b> sin escribir (casi) código y sin instalar nada. Le describirán una pequeña aplicación, observarán cómo <b>planifica</b>, la <b>construye</b> y la <b>prueba</b>, aprobarán sus pasos y luego le pedirán una <b>mejora</b>. El objetivo no es la app en sí: es ver el bucle <b>razonar → actuar → observar</b> con sus propios ojos y practicar el método para guiar a un agente.</p>
+  </div>
+
+  <div class="meta">
+    <div class="box">
+      <h4>Requisitos previos</h4>
+      <ul>
+        <li>Una cuenta de Google (gratuita) — la misma de la Sesión 1.</li>
+        <li>Un navegador. Nada más.</li>
+        <li><b>No</b> hay que instalar nada, ni terminal, ni tarjeta.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Cómo trabajar</h4>
+      <ul>
+        <li>Avancen por las partes <b>A → B → C → D</b> en orden.</li>
+        <li>Copien los prompts con el botón <b>Copiar</b>.</li>
+        <li>Lean las cajas <b>¿Por qué?</b> para entender qué están viendo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip">
+    <span class="lbl">Antes de empezar</span>
+    Abran <a href="https://aistudio.google.com/" target="_blank" rel="noopener">aistudio.google.com</a> e inicien sesión con su cuenta de Google. En el menú de la izquierda entren en <b>Build</b> (el modo de crear apps, también llamado <i>vibe coding</i>). Ahí verán un cuadro grande para escribir. <b>Importante:</b> en el modo Build el agente <b>construye una aplicación entera</b> a partir de su descripción; no es el chat normal de la Sesión 1. Si en algún momento se agota la cuota gratuita, se renueva sola al cabo de un rato; no hace falta poner tarjeta.
+  </div>
+
+  <!-- ============ PARTE A ============ -->
+  <section class="part">
+    <div class="parthead">
+      <div class="partbadge">A</div>
+      <div>
+        <h2>Dale el objetivo y míralo planificar</h2>
+        <p class="goal">Un buen primer prompt = una app cercana a lo que quieren</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>
+        En el cuadro de <b>Build</b>, peguen este objetivo y envíenlo. Fíjense en que es <b>concreto</b>: dice qué funciones queremos, no cómo programarlas.
+        <div class="code">
+          <div class="bar"><span>Objetivo · péguenlo en Build</span><button class="copybtn" onclick="cp(this)">Copiar</button></div>
+<pre>Crea una aplicación web de lista de tareas (to-do) con estas funciones:
+- Añadir una tarea con un título y una prioridad (Alta, Media o Baja).
+- Marcar tareas como completadas y poder borrarlas.
+- Un filtro para ver solo las tareas de una prioridad.
+- Un contador de "tareas pendientes" arriba.
+Diseño limpio y moderno, con colores suaves. Toda la interfaz en español.</pre>
+        </div>
+        <div class="why">
+          <span class="lbl">¿Por qué tan detallado?</span>
+          El agente construye una app <b>completa</b> a partir de su frase. Un prompt vago (“hazme una app de tareas”) da algo genérico; uno concreto, con la lista de funciones, acerca el resultado a lo que tienen en mente <b>desde el primer intento</b>. Es el mismo principio de instrucción clara que vimos con los prompts en la Sesión 1.
+        </div>
+      </li>
+      <li>
+        <b>No toquen nada todavía.</b> Observen lo que aparece: primero el agente <b>propone un plan</b> (qué va a crear y con qué archivos), y luego empieza a <b>escribir el código</b>.
+        <div class="why">
+          <span class="lbl">Esto es el bucle, en directo</span>
+          Lo que están viendo es <b>razonar → actuar → observar</b>: el agente decide los pasos (razona), escribe y ejecuta el código (actúa) y comprueba que la app funciona (observa), repitiendo hasta tenerla en pie. No le dijeron <i>cómo</i>; lo resolvió él.
+        </div>
+      </li>
+    </ol>
+    <div class="check">
+      <span class="lbl">Comprobación</span>
+      A los pocos instantes deberían ver, a la derecha, una <b>vista previa</b> de la app funcionando, y a su lado el <b>código</b> que el agente escribió. Si aún está trabajando, esperen a que termine.
+    </div>
+  </section>
+
+  <!-- ============ PARTE B ============ -->
+  <section class="part">
+    <div class="parthead">
+      <div class="partbadge">B</div>
+      <div>
+        <h2>Léelo, pruébalo y aprueba</h2>
+        <p class="goal">Quién manda sigue siendo la persona</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>
+        Usen la <b>vista previa</b>: añadan dos o tres tareas con distintas prioridades, marquen una como completada y prueben el filtro. Comprueben si hace lo que pidieron.
+      </li>
+      <li>
+        Echen un vistazo al <b>panel de código</b> de al lado. No hace falta entenderlo todo; solo vean que el agente generó archivos reales, no magia.
+        <div class="why">
+          <span class="lbl">Leer lo que hizo es parte del trabajo</span>
+          Un agente es rápido, pero <b>la responsabilidad del resultado es suya</b>. Revisar lo que produjo — aunque sea por encima — es el equivalente a leer los cambios antes de aceptarlos.
+        </div>
+      </li>
+      <li>
+        Si en algún momento el agente <b>pausa y les pide aprobar</b> un paso (un <i>checkpoint</i>), léanlo y acéptenlo para continuar.
+        <div class="why">
+          <span class="lbl">Checkpoints = permisos</span>
+          El agente <b>no actúa a sus espaldas</b> en las decisiones importantes: se detiene y pide permiso. Es la idea de “permisos” que vimos en la teoría, en la práctica. Ustedes deciden si sigue.
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ PARTE C ============ -->
+  <section class="part">
+    <div class="parthead">
+      <div class="partbadge">C</div>
+      <div>
+        <h2>Itera: pide una mejora</h2>
+        <p class="goal">Hablar con el agente para que ajuste lo ya hecho</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>
+        Sin empezar de cero, escríbanle en el mismo cuadro una <b>mejora</b> sobre la app que ya existe:
+        <div class="code">
+          <div class="bar"><span>Mejora · sigan en la misma app</span><button class="copybtn" onclick="cp(this)">Copiar</button></div>
+<pre>Añade un modo oscuro con un botón para alternarlo, y que las tareas de prioridad Alta se muestren con un punto rojo a la izquierda del título.</pre>
+        </div>
+        <div class="why">
+          <span class="lbl">¿Por qué iterar en pasos pequeños?</span>
+          El agente <b>recuerda el proyecto</b> y modifica solo lo necesario. Pedir mejoras pequeñas, una a una, es más fiable y fácil de revisar que pedir diez cosas de golpe. Así se trabaja con un agente: objetivo, ver el resultado, ajustar.
+        </div>
+      </li>
+      <li>
+        Vuelvan a la vista previa y comprueben el cambio. Si algo no quedó como querían, <b>díganselo con otra frase corta</b> (por ejemplo: “el punto rojo casi no se ve, hazlo más grande”).
+      </li>
+    </ol>
+    <div class="check">
+      <span class="lbl">Comprobación</span>
+      Su app ahora tiene modo oscuro y un distintivo visual para las tareas urgentes — y lo lograron <b>conversando</b>, sin tocar el código a mano.
+    </div>
+  </section>
+
+  <!-- ============ PARTE D ============ -->
+  <section class="part">
+    <div class="parthead">
+      <div class="partbadge">D</div>
+      <div>
+        <h2>Mira atrás: ¿dónde estuvo el bucle?</h2>
+        <p class="goal">Cierre y conexión con la teoría</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>
+        Respondan para ustedes mismos estas tres preguntas:
+        <div class="why">
+          <span class="lbl">Las tres preguntas</span>
+          <b>1.</b> ¿En qué momento el agente <b>planificó</b> antes de actuar?<br>
+          <b>2.</b> ¿Dónde tuvieron que <b>aprobar</b> o decidir ustedes?<br>
+          <b>3.</b> ¿Qué <b>revisaron</b> antes de dar por buena la app?<br>
+          Si saben responderlas, ya entienden cómo se trabaja con un agente de código.
+        </div>
+      </li>
+      <li>
+        (Opcional) Si quieren conservar su app, en AI Studio pueden usar el botón <b>Share</b> para obtener un enlace de vista previa, o exportar el proyecto. No es necesario para el laboratorio.
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ OPCIONAL ============ -->
+  <section class="optional">
+    <div class="parthead">
+      <div class="partbadge">+</div>
+      <div>
+        <h2>Reto opcional · una función con IA</h2>
+        <p class="goal">Para quienes vayan rápido o tengan perfil técnico</p>
+      </div>
+    </div>
+    <p>Hasta ahora la app no usaba inteligencia artificial: solo la <i>construyó</i> un agente. Ahora van a meter <b>IA dentro de la app</b>. Pídanle al agente una función impulsada por Gemini:</p>
+    <div class="code">
+      <div class="bar"><span>Reto · función con IA</span><button class="copybtn" onclick="cp(this)">Copiar</button></div>
+<pre>Añade un campo de texto donde pueda pegar una nota larga y un botón "Resumir".
+Al pulsarlo, usa Gemini para convertir esa nota en una sola tarea corta y clara,
+y propónmela para añadirla a la lista.</pre>
+    </div>
+    <div class="tip">
+      <span class="lbl">Pista de interfaz</span>
+      En el cuadro de Build, el botón de <b>AI Chips</b> permite añadir capacidades de Gemini (texto, imagen, Maps…) a su app. Pueden pulsarlo para insertar la función de IA, o simplemente pedirla en lenguaje natural como arriba; el agente se encarga de conectar el modelo.
+    </div>
+    <div class="why">
+      <span class="lbl">¿Por qué importa esto?</span>
+      Acaban de pasar de “una IA que construye apps” a “una app que <b>usa</b> IA por dentro”. Esa es, en miniatura, la diferencia entre usar un asistente y <b>construir software con IA</b> — justo el tema del curso.
+    </div>
+  </section>
+
+  <div class="recap">
+    <h2>Lo que practicaron hoy</h2>
+    <ul>
+      <li>Pusieron a trabajar un <b>agente de código</b> sin instalar nada, solo desde el navegador.</li>
+      <li>Vieron el bucle <b>razonar → actuar → observar</b> en directo: planificar, construir, probar.</li>
+      <li>Ejercieron el <b>control humano</b>: aprobar checkpoints, revisar y decidir.</li>
+      <li>Practicaron el <b>método</b>: objetivo claro, ver el resultado e iterar en pasos pequeños.</li>
+    </ul>
+  </div>
+
+  <footer>
+    CAS Training · IA aplicada al desarrollo de software · Sesión 2 · Laboratorio 2<br>
+    <span class="ph">[Reemplazar el logo de marcador por el logotipo oficial de CAS]</span>
+  </footer>
+</div>
+
+<script>
+function cp(btn){
+  var pre = btn.closest('.code').querySelector('pre');
+  var text = pre.innerText;
+  navigator.clipboard.writeText(text).then(function(){
+    var old = btn.textContent;
+    btn.textContent = '¡Copiado!'; btn.classList.add('done');
+    setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1500);
+  }).catch(function(){
+    var r = document.createRange(); r.selectNode(pre);
+    window.getSelection().removeAllRanges(); window.getSelection().addRange(r);
+    try{ document.execCommand('copy'); btn.textContent='¡Copiado!'; btn.classList.add('done');
+      setTimeout(function(){ btn.textContent='Copiar'; btn.classList.remove('done'); },1500);}catch(e){}
+    window.getSelection().removeAllRanges();
+  });
+}
+</script>
+
+
+</body></html>
